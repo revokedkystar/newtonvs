@@ -227,6 +227,12 @@ const PulseIcon = (p: IconProps) => (
   </svg>
 );
 
+const FlameIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2.5-5 5-5 8a7 7 0 0 0 7 7z" />
+  </svg>
+);
+
 export const StarIcon = (p: IconProps) => (
   <svg {...base({ fill: "currentColor", stroke: "none", ...p })}>
     <path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9 7.1 14l-5-4.8 6.9-.9z" />
@@ -242,6 +248,7 @@ export const remapIcons: Record<RemapIcon, (p: IconProps) => React.JSX.Element> 
   coding: ChipIcon,
   restore: RestoreIcon,
   health: PulseIcon,
+  pops: FlameIcon,
 };
 
 export const serviceIcons: Record<ServiceIcon, (p: IconProps) => React.JSX.Element> = {

@@ -63,7 +63,14 @@ export async function POST(req: Request) {
     fuelType: d.fuelType,
     engineCapacity: d.engineCapacity,
     yearOfManufacture: d.yearOfManufacture,
+    monthOfFirstRegistration: d.monthOfFirstRegistration,
     typeApproval: d.typeApproval,
+    co2Emissions: d.co2Emissions,
+    euroStatus: d.euroStatus,
+    taxStatus: d.taxStatus,
+    taxDueDate: d.taxDueDate,
+    motStatus: d.motStatus,
+    motExpiryDate: d.motExpiryDate,
   };
   return NextResponse.json(vehicle);
 }

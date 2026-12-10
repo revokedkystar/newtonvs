@@ -174,7 +174,7 @@ export const navLinks = [
 
 /* ---------- ECU remapping page ---------- */
 
-export type RemapIcon = "stage1" | "stage2" | "eco" | "gearbox" | "limiter" | "coding" | "restore" | "health";
+export type RemapIcon = "stage1" | "stage2" | "eco" | "gearbox" | "limiter" | "coding" | "restore" | "health" | "pops";
 
 export interface RemapOption {
   id: string;
@@ -301,6 +301,39 @@ export const remapFaqs = [
     a: "Most remaps are done in a couple of hours on your driveway, including the health check and road test.",
   },
 ] as const;
+
+/* ---------- Tune builder (remap page) ---------- */
+
+export interface TuneStage {
+  /** Used by the per-car rules in vehicle.ts. */
+  id: string;
+  name: string;
+  /** Matching card in `remapOptions`, used for the price. No match = priced per car. */
+  optionId?: string;
+  power: string;
+  torque: string;
+  economy: string;
+  /** Bar lengths 0–100 for power, torque and economy. */
+  levels: [number, number, number];
+  needs: string;
+}
+
+// TODO: confirm with James that he offers Stage 3 and pops & bangs, and that these typical gains are right.
+export const tuneStages: TuneStage[] = [
+  { id: "stock", name: "Stock", power: "Factory", torque: "Factory", economy: "Factory", levels: [0, 0, 0], needs: "Your car exactly as it left the factory." },
+  { id: "eco", name: "Eco", optionId: "eco", power: "+5–10%", torque: "+10–20%", economy: "Best MPG", levels: [15, 30, 90], needs: "Software only. Ideal for vans and high-mileage drivers." },
+  { id: "stage-1", name: "Stage 1", optionId: "stage-1", power: "+15–30%", torque: "+20–35%", economy: "Often better", levels: [45, 55, 45], needs: "Software only. No parts needed." },
+  { id: "stage-2", name: "Stage 2", optionId: "stage-2", power: "+25–40%", torque: "+30–45%", economy: "Similar", levels: [70, 75, 20], needs: "Needs supporting parts such as an intake, intercooler or exhaust." },
+  { id: "stage-3", name: "Stage 3", power: "+40% and up", torque: "+50% and up", economy: "Lower", levels: [100, 100, 0], needs: "Big hardware: upgraded turbo, fuelling and clutch. Built per car." },
+];
+
+export const tuneExtras: { id: string; name: string; text: string; icon: RemapIcon }[] = [
+  { id: "pops", name: "Pops & Bangs", text: "Crackles on the overrun. Removable any time.", icon: "pops" },
+  { id: "launch", name: "Launch Control", text: "Cleaner, quicker starts on supported models.", icon: "stage1" },
+  { id: "gearbox", name: "Gearbox Remap", text: "Faster shifts, limits matched to the tune.", icon: "gearbox" },
+  { id: "start-stop", name: "Start/Stop Off", text: "Turn off automatic start/stop for good.", icon: "coding" },
+  { id: "limiter", name: "Speed Limiter", text: "Set or adjust the top speed on vans.", icon: "limiter" },
+];
 
 export const formatPrice = (price: number) => `£${price}`;
 

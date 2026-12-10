@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlateLookup } from "@/components/remap/PlateLookup";
-import { RemapGauge } from "@/components/remap/RemapGauge";
+import { CarTuner } from "@/components/remap/CarTuner";
 import { RemapSteps } from "@/components/remap/RemapSteps";
 import { Contact } from "@/components/sections/Contact";
 import { ArrowRightIcon, CheckIcon, MessengerIcon, PhoneIcon, remapIcons } from "@/components/icons";
@@ -34,8 +33,7 @@ export default function RemappingPage() {
           ))}
         </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:pb-24">
-          <div>
+        <CarTuner>
             <nav aria-label="Breadcrumb" className="text-xs text-silver">
               <Link href="/" className="hover:text-white">
                 Home
@@ -68,10 +66,7 @@ export default function RemappingPage() {
             <p className="mt-5 text-sm text-silver">
               Stage 1 remaps from <span className="font-semibold text-white">{formatPrice(stage1Price)}</span> · Health check included
             </p>
-            <PlateLookup />
-          </div>
-          <RemapGauge />
-        </div>
+        </CarTuner>
       </section>
 
       {/* ---------- Options ---------- */}
