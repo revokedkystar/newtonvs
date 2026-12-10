@@ -57,6 +57,19 @@ Without a key the box still works: it tells visitors to ask James on Messenger. 
 suggested for which car is decided in `src/lib/vehicle.ts` (`suggestRemaps`). The site now needs a
 host that runs Next.js server routes (e.g. Vercel), not plain static hosting.
 
+## Hosting (Vercel)
+
+The site is deployed on Vercel as the **`newtonvs-63wp`** project, which is connected to this GitHub
+repo: pushes to `main` deploy to production (https://newtonvs-63wp.vercel.app), other branches get
+preview deployments.
+
+- `DVLA_API_KEY` is set in the project's Environment Variables (Production and Preview, marked
+  Sensitive). It is never stored in the repo.
+- After changing an environment variable, redeploy (Deployments → ⋯ → Redeploy): Vercel only applies
+  it to new builds.
+- A second, unused project called `newtonvs` is connected to the same repo and can be deleted, so each
+  push isn't built twice.
+
 ## Before going live
 
 - Set `siteUrl` in `src/lib/site.ts` to the real domain.
